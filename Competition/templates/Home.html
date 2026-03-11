@@ -30,6 +30,7 @@
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
         position: sticky;
         top: 0;
+        width: 100%;
     }
 
     nav ul {
@@ -37,12 +38,16 @@
         display: flex;
         flex-wrap: wrap;
         padding: 1rem;
-        max-width: 1200px;
-        margin: 0 auto;
+        margin: 0;
+        width: 100%;
     }
 
     nav li {
         margin-right: 1.5rem;
+    }
+
+    nav li:nth-child(8) {
+        margin-left: auto;
     }
 
     nav a {
@@ -101,7 +106,7 @@
         cursor: pointer;
         text-decoration: none;
         transition: 0.2s;
-        margin: 1rem 1rem 2rem 1rem;
+        margin: 2rem 0;
     }
 
     .btn:hover {
@@ -112,12 +117,105 @@
 
     .btn-home2 {
         background: var(--success);
-        float: right;
-        margin-right: 0;
+        display: block;
+        width: fit-content;
+        margin-left: auto;
+        margin-right: 1rem;
     }
 
     .btn-home2:hover {
         background: #16a34a;
+    }
+
+    .welcome-text {
+        background: linear-gradient(135deg, var(--primary), #6366f1);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        display: inline-block;
+    }
+
+    .user-btn {
+        display: inline-block;
+        padding: 0.5rem 1.2rem;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: 0.3s ease;
+    }
+
+    .user-btn:hover {
+        background: #4338ca;
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+        transform: translateY(-2px);
+    }
+
+    nav li:nth-child(8) .user-btn,
+    nav li:nth-child(9) .user-btn {
+        margin-left: 0.5rem;
+    }
+
+    .hero {
+        background: linear-gradient(135deg, var(--primary) 0%, #6366f1 100%);
+        color: white;
+        padding: 3rem 1rem;
+        text-align: center;
+        width: 100%;
+    }
+
+    .hero h1 {
+        color: white;
+        margin: 0 0 1rem 0;
+        font-size: 2.5rem;
+    }
+
+    .hero p {
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto 2rem;
+        padding: 0;
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 3rem auto;
+        padding: 0 1rem;
+    }
+
+    .feature-card {
+        background: var(--card);
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        transition: 0.3s;
+    }
+
+    .feature-card:hover {
+        box-shadow: 0 4px 16px rgba(79, 70, 229, 0.15);
+        transform: translateY(-4px);
+    }
+
+    .feature-card h3 {
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+        margin: 0;
+        padding: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
     }
 
     @media (max-width: 768px) {
@@ -141,6 +239,9 @@
     }
 </style>
 
+    </ul>
+</nav>
+
 <nav>
     <ul>
         <li><a href="/">Home</a></li>
@@ -150,16 +251,42 @@
         <li><a href="/A_Debate">AI as a Debate</a></li>
         <li><a href="/Classroom_Companion">AI as a Classroom Companion</a></li>
         <li><a href="/Contact">Contact Us</a></li>
-        <li><a href="/login">Login</a></li>
-        <li><a href="/register">Register</a></li>
+        {% if username %}
+        <li><span class="welcome-text">Welcome, {{ username }}!</span></li>
+        <li><a href="/logout" class="user-btn">Logout</a></li>
+        {% else %}
+        <li><a href="/login" class="user-btn">Login</a></li>
+        <li><a href="/register" class="user-btn">Register</a></li>
+        {% endif %}
     </ul>
 </nav>
 
 
-<h1>Home</h1>
-<h2>What is AI?</h2>
-<p>Artificial Intelligence (AI) is a branch of computer science that aims to create software or machines that show intelligence similar to that of humans. This can include learning from experience, understanding natural language, and solving problems.</p>
+<div class="hero">
+    <h1>Artificial Intelligence Explained</h1>
+    <p>Discover how AI is changing the world and learn why it matters to you.</p>
+</div>
 
-<a href="/home2" class="btn btn-home2">Page 2</a>
+<div class="features">
+    <div class="feature-card">
+        <h3>🤖 What is AI?</h3>
+        <p>A technology that helps computers learn from information and make smart decisions. It's like giving computers a brain that can improve over time.</p>
+    </div>
+    <div class="feature-card">
+        <h3>💡 Why Learn About AI?</h3>
+        <p>AI is everywhere - in your phone, social media, and schools. Understanding it helps you prepare for the future and use these tools responsibly.</p>
+    </div>
+    <div class="feature-card">
+        <h3>🔍 Explore Deep</h3>
+        <p>Navigate through our sections to learn about AI in education, debates, superpowers, and real-world applications.</p>
+    </div>
+</div>
+
+<div style="max-width: 1200px; margin: 3rem auto; padding: 0 1rem;">
+    <h2>Start Your AI Journey</h2>
+    <p>This site is your guide to understanding Artificial Intelligence in simple terms. Whether you're new to AI or want to learn more, we have resources for everyone.</p>
+    <p>Click on the pages above to explore different aspects of AI, or continue to our interactive section below.</p>
+    <a href="/home2" class="btn btn-home2">Continue to Page 2 →</a>
+</div>
 
 </html>

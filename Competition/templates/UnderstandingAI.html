@@ -2,7 +2,277 @@
 <html lang="en">
 
 <style>
+    :root {
+        --primary: #4f46e5;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --bg: #f5f7fb;
+        --card: #ffffff;
+        --text: #1f2937;
+        --muted: #6b7280;
+    }
 
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    body {
+        background: var(--bg);
+        color: var(--text);
+    }
+
+    nav {
+        background: var(--card);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        width: 100%;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        padding: 1rem;
+        margin: 0;
+        width: 100%;
+    }
+
+    nav li {
+        margin-right: 1.5rem;
+    }
+
+    nav li:nth-child(8) {
+        margin-left: auto;
+    }
+
+    nav a {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.2s;
+        display: block;
+        padding: 0.5rem 0;
+    }
+
+    nav a:hover {
+        color: var(--primary);
+        border-bottom: 2px solid var(--primary);
+    }
+
+    .welcome-text {
+        background: linear-gradient(135deg, var(--primary), #6366f1);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        display: inline-block;
+    }
+
+    .user-btn {
+        display: inline-block;
+        padding: 0.5rem 1.2rem;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: 0.3s ease;
+    }
+
+    .user-btn:hover {
+        background: #4338ca;
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+        transform: translateY(-2px);
+    }
+
+    nav li:nth-child(8) .user-btn,
+    nav li:nth-child(9) .user-btn {
+        margin-left: 0.5rem;
+    }
+
+    body > h1,
+    body > h2,
+    body > p,
+    body > a {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+        margin: 2rem auto 1rem;
+        padding: 0 1rem;
+        color: var(--primary);
+    }
+
+    h2 {
+        font-size: 1.5rem;
+        margin: 1.5rem auto 1rem;
+        padding: 0 1rem;
+    }
+
+    p {
+        font-size: 1rem;
+        line-height: 1.6;
+        color: var(--text);
+        margin-bottom: 1.5rem;
+        padding: 0 1rem;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: 0.2s;
+        margin: 2rem 0;
+    }
+
+    .btn:hover {
+        background: #4338ca;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .hero {
+        background: linear-gradient(135deg, var(--primary) 0%, #6366f1 100%);
+        color: white;
+        padding: 3rem 1rem;
+        text-align: center;
+        width: 100%;
+    }
+
+    .hero h1 {
+        color: white;
+        margin: 0 0 1rem 0;
+        font-size: 2.5rem;
+    }
+
+    .hero p {
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto 2rem;
+        padding: 0;
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 3rem auto;
+        padding: 0 1rem;
+    }
+
+    .feature-card {
+        background: var(--card);
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        transition: 0.3s;
+    }
+
+    .feature-card:hover {
+        box-shadow: 0 4px 16px rgba(79, 70, 229, 0.15);
+        transform: translateY(-4px);
+    }
+
+    .feature-card h3 {
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+        margin: 0;
+        padding: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+    }
+
+    table {
+        max-width: 1200px;
+        margin: 2rem auto;
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--card);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    table th {
+        background: var(--primary);
+        color: white;
+        padding: 1rem;
+        text-align: left;
+        font-weight: 600;
+    }
+
+    table td {
+        padding: 1rem;
+        border-bottom: 1px solid #e5e7eb;
+        color: var(--text);
+    }
+
+    table tr:last-child td {
+        border-bottom: none;
+    }
+
+    table tr:hover {
+        background: #f9fafb;
+    }
+
+    section {
+        max-width: 1200px;
+        margin: 3rem auto;
+        padding: 0 1rem;
+    }
+
+    @media (max-width: 768px) {
+        nav ul {
+            flex-direction: column;
+            padding: 0.5rem;
+        }
+
+        nav li {
+            margin-right: 0;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+        }
+
+        h2 {
+            font-size: 1.25rem;
+        }
+
+        table {
+            font-size: 0.9rem;
+        }
+
+        table th,
+        table td {
+            padding: 0.75rem;
+        }
+    }
 </style>
 
 <nav>
@@ -14,8 +284,13 @@
         <li><a href="/A_Debate">AI as a Debate</a></li>
         <li><a href="/Classroom_Companion">AI as a Classroom Companion</a></li>
         <li><a href="/Contact">Contact Us</a></li>
-        <li><a href="/login">Login</a></li>
-        <li><a href="/register">Register</a></li>
+        {% if username %}
+        <li><span class="welcome-text">Welcome, {{ username }}!</span></li>
+        <li><a href="/logout" class="user-btn">Logout</a></li>
+        {% else %}
+        <li><a href="/login" class="user-btn">Login</a></li>
+        <li><a href="/register" class="user-btn">Register</a></li>
+        {% endif %}
     </ul>
 </nav>
 

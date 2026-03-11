@@ -3,6 +3,11 @@ from flask import *
 import sqlite3
 
 app = flask.Flask(__name__)
+app.secret_key = 'BigBadBarry'
+
+@app.context_processor
+def inject_user():
+    return {'username': session.get('username')}
  
 @app.route('/', methods=['GET', 'POST'])
 def home():
@@ -10,23 +15,23 @@ def home():
 
 @app.route('/home2', methods=['GET', 'POST'])
 def home2():
-       if request.method == 'POST':
+    if request.method == 'POST':
         Name_input = request.form['Name']
         College_input = request.form['College']
 
         conn = sqlite3.connect('AI Site.db')
-        c= conn.cursor()
+        c = conn.cursor()
         c.execute("INSERT INTO polls (Name, College) VALUES (?, ?)", (Name_input, College_input))
         conn.commit()
         conn.close()
-       
-       conn = sqlite3.connect('AI Site.db')
-       c = conn.cursor()
-       c.execute("SELECT * FROM polls")
-       items = c.fetchall()
-       conn.close()
-       
-       return render_template('home_page2.html', items=items)
+    
+    conn = sqlite3.connect('AI Site.db')
+    c = conn.cursor()
+    c.execute("SELECT College, COUNT(*) as count FROM polls GROUP BY College ORDER BY count DESC")
+    leaderboard = c.fetchall()
+    conn.close()
+    
+    return render_template('home_page2.html', leaderboard=leaderboard)
  
 @app.route('/About', methods=['GET', 'POST'])
 def About():
@@ -42,6 +47,17 @@ def A_Debate():
 
 @app.route('/Contact', methods=['GET', 'POST'])
 def Contact():
+       if request.method == 'POST':
+        Name_input = request.form['name']
+        Email_input = request.form['email']
+        College_input = request.form['college']
+        Message_input = request.form['message']
+
+        conn = sqlite3.connect('AI Site.db')
+        c = conn.cursor()
+        c.execute("INSERT INTO [Contact Us] (Name, Email, College, Message) VALUES (?, ?, ?, ?)", (Name_input, Email_input, College_input, Message_input))
+        conn.commit()
+        conn.close()
        return render_template('ContactUs.html')
 
 @app.route('/Understanding_AI', methods=['GET', 'POST'])

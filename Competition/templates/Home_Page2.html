@@ -2,7 +2,398 @@
 <html lang="en">
 
 <style>
+    :root {
+        --primary: #4f46e5;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --bg: #f5f7fb;
+        --card: #ffffff;
+        --text: #1f2937;
+        --muted: #6b7280;
+    }
 
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    body {
+        background: var(--bg);
+        color: var(--text);
+    }
+
+    nav {
+        background: var(--card);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        width: 100%;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        padding: 1rem;
+        margin: 0;
+        width: 100%;
+    }
+
+    nav li {
+        margin-right: 1.5rem;
+    }
+
+    nav li:nth-child(8) {
+        margin-left: auto;
+    }
+
+    nav a {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.2s;
+        display: block;
+        padding: 0.5rem 0;
+    }
+
+    nav a:hover {
+        color: var(--primary);
+        border-bottom: 2px solid var(--primary);
+    }
+
+    body > h1,
+    body > h2,
+    body > p,
+    body > a {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+        margin: 2rem auto 1rem;
+        padding: 0 1rem;
+        color: var(--primary);
+    }
+
+    h2 {
+        font-size: 1.5rem;
+        margin: 1.5rem auto 1rem;
+        padding: 0 1rem;
+    }
+
+    p {
+        font-size: 1rem;
+        line-height: 1.6;
+        color: var(--text);
+        margin-bottom: 1.5rem;
+        padding: 0 1rem;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: 0.2s;
+        margin: 2rem 0;
+    }
+
+    .btn:hover {
+        background: #4338ca;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .btn-home2 {
+        background: var(--success);
+        display: block;
+        width: fit-content;
+        margin-left: auto;
+        margin-right: 1rem;
+    }
+
+    .btn-home2:hover {
+        background: #16a34a;
+    }
+
+    .welcome-text {
+        background: linear-gradient(135deg, var(--primary), #6366f1);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        display: inline-block;
+    }
+
+    .user-btn {
+        display: inline-block;
+        padding: 0.5rem 1.2rem;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: 0.3s ease;
+    }
+
+    .user-btn:hover {
+        background: #4338ca;
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+        transform: translateY(-2px);
+    }
+
+    nav li:nth-child(8) .user-btn,
+    nav li:nth-child(9) .user-btn {
+        margin-left: 0.5rem;
+    }
+
+    .hero {
+        background: linear-gradient(135deg, var(--primary) 0%, #6366f1 100%);
+        color: white;
+        padding: 3rem 1rem;
+        text-align: center;
+        width: 100%;
+    }
+
+    .hero h1 {
+        color: white;
+        margin: 0 0 1rem 0;
+        font-size: 2.5rem;
+    }
+
+    .hero p {
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto 2rem;
+        padding: 0;
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 3rem auto;
+        padding: 0 1rem;
+    }
+
+    .feature-card {
+        background: var(--card);
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        transition: 0.3s;
+    }
+
+    .feature-card:hover {
+        box-shadow: 0 4px 16px rgba(79, 70, 229, 0.15);
+        transform: translateY(-4px);
+    }
+
+    .feature-card h3 {
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+        margin: 0;
+        padding: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+    }
+
+    form {
+        max-width: 600px;
+        margin: 2rem 0;
+        padding: 2rem;
+        background: var(--card);
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    label {
+        display: block;
+        margin-top: 1.5rem;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    select,
+    textarea {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-family: inherit;
+        transition: 0.2s;
+        color: var(--text);
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="number"]:focus,
+    select:focus,
+    textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    }
+
+    form button {
+        margin-top: 1.5rem;
+        margin: 1.5rem 0 0 0;
+    }
+
+    .poll-leaderboard-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 3rem auto;
+        padding: 0 1rem;
+    }
+
+    .poll-section {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .leaderboard {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .leaderboard h2 {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    @media (max-width: 768px) {
+        .poll-leaderboard-container {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+    }
+
+    .leaderboard-table {
+        width: 100%;
+        background: var(--card);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .leaderboard-table table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .leaderboard-table th {
+        background: var(--primary);
+        color: white;
+        padding: 1rem;
+        text-align: left;
+        font-weight: 600;
+    }
+
+    .leaderboard-table td {
+        padding: 1rem;
+        border-bottom: 1px solid #e5e7eb;
+        color: var(--text);
+    }
+
+    .leaderboard-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .leaderboard-table tr:hover {
+        background: #f9fafb;
+    }
+
+    .leaderboard-rank {
+        font-weight: 600;
+        color: var(--primary);
+        font-size: 1.1rem;
+        width: 50px;
+    }
+
+    .leaderboard-count {
+        font-weight: 600;
+        color: var(--success);
+        font-size: 1.1rem;
+        text-align: right;
+    }
+
+    .video-container {
+        max-width: 1200px;
+        margin: 3rem auto;
+        padding: 0 1rem;
+    }
+
+    .video-wrapper {
+        position: relative;
+        width: 100%;
+        padding-bottom: 56.25%;
+        height: 0;
+        overflow: hidden;
+        border-radius: 8px;
+        box-shadow: 0 4px 16px rgba(79, 70, 229, 0.15);
+    }
+
+    .video-wrapper iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+        border-radius: 8px;
+    }
+
+    @media (max-width: 768px) {
+        nav ul {
+            flex-direction: column;
+            padding: 0.5rem;
+        }
+
+        nav li {
+            margin-right: 0;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+        }
+
+        h2 {
+            font-size: 1.25rem;
+        }
+
+        form {
+            padding: 1.5rem;
+        }
+    }
 </style>
 
 <nav>
@@ -14,30 +405,84 @@
         <li><a href="/A_Debate">AI as a Debate</a></li>
         <li><a href="/Classroom_Companion">AI as a Classroom Companion</a></li>
         <li><a href="/Contact">Contact Us</a></li>
-        <li><a href="/login">Login</a></li>
-        <li><a href="/register">Register</a></li>
+        {% if username %}
+        <li><span class="welcome-text">Welcome, {{ username }}!</span></li>
+        <li><a href="/logout" class="user-btn">Logout</a></li>
+        {% else %}
+        <li><a href="/login" class="user-btn">Login</a></li>
+        <li><a href="/register" class="user-btn">Register</a></li>
+        {% endif %}
     </ul>
 </nav>
 
 
-<h1>Home Page 2</h1>
+<div class="hero">
+    <h1>How Does AI Work?</h1>
+    <p>Explore the technology behind Artificial Intelligence and discover the mechanisms that power modern AI systems.</p>
+</div>
 
-<h2>How Does AI Work?</h2>
-<p>AI uses something called machine learning, where algorithms analyze a large quantity of data and find patterns. The more data you feed it, the smarter it gets. It's kind of like how you learn from experience, except way faster.</p>
+<div class="features">
+    <div class="feature-card">
+        <h3>🧠 Machine Learning</h3>
+        <p>AI uses something called machine learning, where algorithms analyze large quantities of data and find patterns. The more data you feed it, the smarter it gets. It's kind of like how you learn from experience, except way faster.</p>
+    </div>
+    <div class="feature-card">
+        <h3>🔍 Real-World Examples</h3>
+        <p>You probably use AI every day without even realizing it. Things like Netflix recommendations, Spotify playlists, ChatGPT, and even your phone's face recognition are all powered by AI. Instagram and TikTok use AI to figure out what videos you'd want to watch.</p>
+    </div>
+    <div class="feature-card">
+        <h3>🚀 The Future of AI</h3>
+        <p>AI is evolving super fast and it's going to change basically everything. From self-driving cars to medical diagnosis, AI is going to make a huge impact. It's one of the most important technologies we need to understand right now.</p>
+    </div>
+</div>
 
-<h2>Real-World Examples</h2>
-<p>You probably use AI every day without even realizing it. Things like Netflix recommendations, Spotify playlists, ChatGPT, and even your phone's face recognition are all powered by AI. Instagram and TikTok use AI to figure out what videos you'd actually want to watch.</p>
+<div class="video-container">
+    <h2>Watch: Understanding AI</h2>
+    <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/dx_Ruw8vufI" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+</div>
 
-<h2>The Future of AI</h2>
-<p>AI is evolving super fast and it's going to change basically everything. From self-driving cars to medical diagnosis, AI is going to make a huge impact. It's honestly one of the most important technologies we need to understand right now.</p>
+<div class="poll-leaderboard-container">
+    <div class="poll-section">
+        <h2>Student Poll</h2>
+        <p>Please input your name and college below to get a extra point added to the leaderboard for your college.</p>
+        <form method="POST" action="/home2">
+            <label for="Name">Name:</label>
+            <input type="text" id="Name" name="Name" required>
+            
+            <label for="College">College:</label>
+            <input type="text" id="College" name="College" placeholder="Enter your college" required>
+            
+            <button type="submit" class="btn">Submit</button>
+        </form>
+    </div>
 
-<h2>Student Poll</h2>
-<form>
-    <label for="Name">Name:</label>
-    <input type="text" id="Name" name="Name" required>
-    
-    <label for="College">College:</label>
-    <input type="text" id="College" name="College" placeholder="Enter your college" required>
-    
-    <button type="submit">Submit</button>
-</form>
+    <div class="leaderboard">
+        <h2>🏆 College Leaderboard</h2>
+        <div class="leaderboard-table">
+            {% if leaderboard %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>College</th>
+                        <th>Entries</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for college, count in leaderboard %}
+                    <tr>
+                        <td class="leaderboard-rank">#{{ loop.index }}</td>
+                        <td>{{ college }}</td>
+                        <td class="leaderboard-count">{{ count }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p style="padding: 2rem; text-align: center; color: var(--muted);">No entries yet. Be the first to submit!</p>
+            {% endif %}
+        </div>
+    </div>
+</div>

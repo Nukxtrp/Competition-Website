@@ -2,7 +2,191 @@
 <html lang="en">
 
 <style>
+    :root {
+        --primary: #4f46e5;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --bg: #f5f7fb;
+        --card: #ffffff;
+        --text: #1f2937;
+        --muted: #6b7280;
+    }
 
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    body {
+        background: var(--bg);
+        color: var(--text);
+    }
+
+    nav {
+        background: var(--card);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        width: 100%;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        padding: 1rem;
+        margin: 0;
+        width: 100%;
+    }
+
+    nav li {
+        margin-right: 1.5rem;
+    }
+
+    nav li:nth-child(8) {
+        margin-left: auto;
+    }
+
+    nav a {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.2s;
+        display: block;
+        padding: 0.5rem 0;
+    }
+
+    nav a:hover {
+        color: var(--primary);
+        border-bottom: 2px solid var(--primary);
+    }
+
+    .welcome-text {
+        background: linear-gradient(135deg, var(--primary), #6366f1);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        display: inline-block;
+    }
+
+    .user-btn {
+        display: inline-block;
+        padding: 0.5rem 1.2rem;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: 0.3s ease;
+    }
+
+    .user-btn:hover {
+        background: #4338ca;
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+        transform: translateY(-2px);
+    }
+
+    nav li:nth-child(8) .user-btn,
+    nav li:nth-child(9) .user-btn {
+        margin-left: 0.5rem;
+    }
+
+    .page-header {
+        text-align: center;
+        padding: 3rem 1rem;
+        background: linear-gradient(135deg, var(--primary), #6366f1);
+        color: white;
+        margin-bottom: 3rem;
+    }
+
+    .page-header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+        font-weight: 700;
+    }
+
+    .page-header p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+    }
+
+    .colleges-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1rem 3rem;
+    }
+
+    .colleges-section h2 {
+        text-align: center;
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
+        color: var(--text);
+    }
+
+    .colleges-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        padding: 0 1rem;
+    }
+
+    .college-card {
+        background: var(--card);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        text-align: center;
+        padding: 1.5rem;
+    }
+
+    .college-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 20px rgba(79, 70, 229, 0.2);
+    }
+
+    .college-logo {
+        height: 120px;
+        width: 120px;
+        margin: 0 auto 1rem;
+        background: var(--bg);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .college-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        padding: 0.5rem;
+    }
+
+    .college-name {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--text);
+        text-transform: capitalize;
+    }
+
+    footer {
+        background: var(--card);
+        padding: 2rem;
+        text-align: center;
+        color: var(--muted);
+        border-top: 1px solid #e5e7eb;
+        margin-top: 4rem;
+    }
 </style>
 
 <nav>
@@ -14,7 +198,93 @@
         <li><a href="/A_Debate">AI as a Debate</a></li>
         <li><a href="/Classroom_Companion">AI as a Classroom Companion</a></li>
         <li><a href="/Contact">Contact Us</a></li>
-        <li><a href="/login">Login</a></li>
-        <li><a href="/register">Register</a></li>
+        {% if username %}
+        <li><span class="welcome-text">Welcome, {{ username }}!</span></li>
+        <li><a href="/logout" class="user-btn">Logout</a></li>
+        {% else %}
+        <li><a href="/login" class="user-btn">Login</a></li>
+        <li><a href="/register" class="user-btn">Register</a></li>
+        {% endif %}
     </ul>
 </nav>
+
+<body>
+    <div class="page-header">
+        <h1>About Our Partner Colleges</h1>
+        <p>Collaborating with leading institutions across the North West</p>
+    </div>
+
+    <div class="colleges-container">
+        <div class="colleges-section">
+            <h2>Our Institution Partners</h2>
+            <div class="colleges-grid">
+                <div class="college-card">
+                    <div class="college-logo">
+                        <img src="https://gmcg.ac.uk/wp-content/uploads/2021/03/bolton-college.jpg" alt="Bolton College logo">
+                    </div>
+                    <div class="college-name">Bolton College</div>
+                </div>
+
+                <div class="college-card">
+                    <div class="college-logo">
+                        <img src="https://gmcg.ac.uk/wp-content/uploads/2021/03/bury-college.jpg" alt="Bury College logo">
+                    </div>
+                    <div class="college-name">Bury College</div>
+                </div>
+
+                <div class="college-card">
+                    <div class="college-logo">
+                        <img src="https://gmcg.ac.uk/wp-content/uploads/2021/07/hopwood-hall-logo.jpg" alt="Hopwood Hall College logo">
+                    </div>
+                    <div class="college-name">Hopwood Hall College</div>
+                </div>
+
+                <div class="college-card">
+                    <div class="college-logo">
+                        <img src="https://gmcg.ac.uk/wp-content/uploads/2021/03/oldham-college.jpg" alt="Oldham College logo">
+                    </div>
+                    <div class="college-name">Oldham College</div>
+                </div>
+
+                <div class="college-card">
+                    <div class="college-logo">
+                        <img src="https://gmcg.ac.uk/wp-content/uploads/2025/04/Innovate-UK-SCC-logos-01-1-1536x966.png" alt="Salford City College Group logo">
+                    </div>
+                    <div class="college-name">Salford City College Group</div>
+                </div>
+
+                <div class="college-card">
+                    <div class="college-logo">
+                        <img src="https://gmcg.ac.uk/wp-content/uploads/2021/03/tameside-college.jpg" alt="Tameside College logo">
+                    </div>
+                    <div class="college-name">Tameside College</div>
+                </div>
+
+                <div class="college-card">
+                    <div class="college-logo">
+                        <img src="https://gmcg.ac.uk/wp-content/uploads/2021/03/tmc-college.jpg" alt="The Manchester College logo">
+                    </div>
+                    <div class="college-name">The Manchester College</div>
+                </div>
+
+                <div class="college-card">
+                    <div class="college-logo">
+                        <img src="https://gmcg.ac.uk/wp-content/uploads/2024/01/TSCG-Logo_Colour_Sep23@4x-1536x535.png" alt="Trafford and Stockport College logo">
+                    </div>
+                    <div class="college-name">Trafford and Stockport College</div>
+                </div>
+
+                <div class="college-card">
+                    <div class="college-logo">
+                        <img src="https://gmcg.ac.uk/wp-content/uploads/2021/03/wigan-leigh-college.jpg" alt="Wigan and Leigh College logo">
+                    </div>
+                    <div class="college-name">Wigan and Leigh College</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 AI Education Initiative. All rights reserved.</p>
+    </footer>
+</body>
