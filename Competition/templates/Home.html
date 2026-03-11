@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<style>
+    :root {
+        --primary: #4f46e5;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --bg: #f5f7fb;
+        --card: #ffffff;
+        --text: #1f2937;
+        --muted: #6b7280;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    body {
+        background: var(--bg);
+        color: var(--text);
+    }
+
+    nav {
+        background: var(--card);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        padding: 1rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    nav li {
+        margin-right: 1.5rem;
+    }
+
+    nav a {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.2s;
+        display: block;
+        padding: 0.5rem 0;
+    }
+
+    nav a:hover {
+        color: var(--primary);
+        border-bottom: 2px solid var(--primary);
+    }
+
+    body > h1,
+    body > h2,
+    body > p,
+    body > a {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+        margin: 2rem auto 1rem;
+        padding: 0 1rem;
+        color: var(--primary);
+    }
+
+    h2 {
+        font-size: 1.5rem;
+        margin: 1.5rem auto 1rem;
+        padding: 0 1rem;
+    }
+
+    p {
+        font-size: 1rem;
+        line-height: 1.6;
+        color: var(--text);
+        margin-bottom: 1.5rem;
+        padding: 0 1rem;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: 0.2s;
+        margin: 1rem 1rem 2rem 1rem;
+    }
+
+    .btn:hover {
+        background: #4338ca;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .btn-home2 {
+        background: var(--success);
+        float: right;
+        margin-right: 0;
+    }
+
+    .btn-home2:hover {
+        background: #16a34a;
+    }
+
+    @media (max-width: 768px) {
+        nav ul {
+            flex-direction: column;
+            padding: 0.5rem;
+        }
+
+        nav li {
+            margin-right: 0;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+        }
+
+        h2 {
+            font-size: 1.25rem;
+        }
+    }
+</style>
+
+<nav>
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/About">About Us</a></li>
+        <li><a href="/Understanding_AI">Understanding AI</a></li>
+        <li><a href="/as_a_superpower">AI as a Superpower</a></li>
+        <li><a href="/A_Debate">AI as a Debate</a></li>
+        <li><a href="/Classroom_Companion">AI as a Classroom Companion</a></li>
+        <li><a href="/Contact">Contact Us</a></li>
+        <li><a href="/login">Login</a></li>
+        <li><a href="/register">Register</a></li>
+    </ul>
+</nav>
+
+
+<h1>Home</h1>
+<h2>What is AI?</h2>
+<p>Artificial Intelligence (AI) is a branch of computer science that aims to create software or machines that show intelligence similar to that of humans. This can include learning from experience, understanding natural language, and solving problems.</p>
+
+<a href="/home2" class="btn btn-home2">Page 2</a>
+
+</html>
